@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-base-100 p-8 rounded-2xl shadow-xl border border-base-300 w-full">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+        <div>
+            <h2 class="text-3xl font-extrabold text-primary">Mis Proyectos</h2>
+            <p class="text-gray-500">Listado de iniciativas con impacto en los ODS.</p>
+        </div>
+        <a href="{% url 'registrar' %}" class="btn btn-secondary shadow-md">+ Nuevo Registro</a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="table table-zebra w-full">
+            <thead class="bg-secondary/10 text-secondary">
+                <tr>
+                    <th class="rounded-l-lg text-lg">Título</th>
+                    <th class="text-lg">ODS Impactado</th>
+                    <th class="text-lg">Fecha de Creación</th>
+                    <th class="rounded-r-lg"></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proyecto in proyectos %}
+                <tr class="hover">
+                    <td class="font-bold text-base">{{ proyecto.titulo }}</td>
+                    <td>
+                        <span class="badge badge-primary badge-outline font-semibold p-3">
+                            {{ proyecto.ods_impactado }}
+                        </span>
+                    </td>
+                    <td class="opacity-70">{{ proyecto.fecha_creacion|date:"d M, Y" }}</td>
+                    <td><button class="btn btn-ghost btn-xs">Ver detalle</button></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-20">
+                        <div class="flex flex-col items-center opacity-40">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                            <p class="text-xl">Aún no has registrado ningún proyecto.</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

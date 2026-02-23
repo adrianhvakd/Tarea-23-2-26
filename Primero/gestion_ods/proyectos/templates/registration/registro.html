@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center py-6">
+    <div class="card w-full max-w-md bg-base-100 shadow-2xl border border-base-300">
+        <div class="card-body p-8">
+            <h2 class="card-title text-3xl font-black text-primary">Crear Cuenta</h2>
+            <p class="text-sm text-base-content/60 mb-4">Gestión de proyectos ODS Potosí</p>
+            
+            {% if form.non_field_errors %}
+                <div class="alert alert-error text-xs py-2 mb-4">
+                    <span>{{ form.non_field_errors.as_text }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-3" novalidate>
+                {% csrf_token %}
+                
+                {% for field in form %}
+                <div class="form-control w-full">
+                    <label class="label pb-1">
+                        <span class="label-text font-bold {% if field.errors %}text-error{% endif %}">{{ field.label }}</span>
+                    </label>
+                    
+                    {{ field }} {% if field.errors %}
+                        <div class="mt-1">
+                            {% for error in field.errors %}
+                                <div class="badge badge-error gap-1 text-[10px] h-auto py-1 w-full justify-start rounded-md">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                
+                <div class="form-control mt-6">
+                    <button type="submit" class="btn btn-primary btn-block shadow-md">Crear mi cuenta</button>
+                </div>
+            </form>
+
+            <div class="mt-6 text-center">
+                <span class="text-sm opacity-60">¿Ya tienes una cuenta?</span>
+                <a href="{% url 'login' %}" class="link link-primary link-hover font-bold ml-1 text-sm">Inicia sesión aquí</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

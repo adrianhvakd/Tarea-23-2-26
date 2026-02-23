@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="flex justify-center items-center min-h-[calc(100vh-100px)] py-4">
+    <div class="card w-full max-w-sm bg-base-100 shadow-2xl p-6 md:p-8 overflow-hidden">
+        <h2 class="card-title justify-center text-2xl md:text-3xl mb-6 text-primary">Registro Estudiante</h2>
+
+        <form method="post" class="space-y-3">
+            {% csrf_token %}
+
+            <!-- Username Field -->
+            <div class="form-control w-full">
+                <label class="label py-2">
+                    <span class="label-text font-semibold text-sm">{{ form.username.label }}</span>
+                </label>
+                <div class="relative">
+                    {{ form.username }}
+                </div>
+                {% if form.username.errors %}
+                <label class="label py-1">
+                    <span class="label-text-alt text-error text-xs">
+                        {% for error in form.username.errors %}
+                            ❌ {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-control w-full">
+                <label class="label py-2">
+                    <span class="label-text font-semibold text-sm">{{ form.email.label }}</span>
+                </label>
+                <div class="relative">
+                    {{ form.email }}
+                </div>
+                {% if form.email.errors %}
+                <label class="label py-1">
+                    <span class="label-text-alt text-error text-xs">
+                        {% for error in form.email.errors %}
+                            ❌ {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-control w-full">
+                <label class="label py-2">
+                    <span class="label-text font-semibold text-sm">{{ form.password.label }}</span>
+                </label>
+                <div class="relative">
+                    {{ form.password }}
+                </div>
+                {% if form.password.errors %}
+                <label class="label py-1">
+                    <span class="label-text-alt text-error text-xs">
+                        {% for error in form.password.errors %}
+                            ❌ {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% else %}
+                <label class="label py-1">
+                    <span class="label-text-alt text-info text-xs">
+                        ℹ️ Mín 8 caracteres, no todas letras/números
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-control w-full">
+                <label class="label py-2">
+                    <span class="label-text font-semibold text-sm">{{ form.confirm_password.label }}</span>
+                </label>
+                <div class="relative">
+                    {{ form.confirm_password }}
+                </div>
+                {% if form.confirm_password.errors %}
+                <label class="label py-1">
+                    <span class="label-text-alt text-error text-xs">
+                        {% for error in form.confirm_password.errors %}
+                            ❌ {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Non-field Errors -->
+            {% if form.non_field_errors %}
+            <div class="alert alert-error py-2 px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-5 w-5" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2m-2-2l-2-2m8 2l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2" />
+                </svg>
+                <div class="text-xs">
+                    {% for error in form.non_field_errors %}
+                        <span>{{ error }}</span><br>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-full text-white font-semibold btn-sm md:btn-md mt-2">
+                Registrarse
+            </button>
+        </form>
+
+        <div class="divider my-4">O</div>
+
+        <p class="text-center text-xs md:text-sm">
+            ¿Ya tienes cuenta?
+            <a href="{% url 'login' %}" class="link link-primary font-semibold">
+                Inicia sesión
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

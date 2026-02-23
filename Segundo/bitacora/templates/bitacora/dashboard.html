@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-6">
+    <h1 class="text-4xl font-bold text-primary mb-2">Bienvenido, {{ user.get_full_name|default:user.username }}!</h1>
+    <p class="text-gray-600">Gestiona tu bitácora de horas y reflexiones aquí</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Formulario de Nueva Entrada -->
+    <div class="card bg-base-100 shadow-xl p-6 h-fit">
+        <h3 class="font-bold text-lg mb-4 text-primary border-b pb-3">Nueva Entrada Bitácora</h3>
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-semibold">{{ form.horas_practica.label }}</span>
+                </label>
+                {{ form.horas_practica }}
+                {% if form.horas_practica.errors %}
+                <label class="label">
+                    <span class="label-text-alt text-error">
+                        {% for error in form.horas_practica.errors %}
+                            {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-semibold">{{ form.reflexion.label }}</span>
+                </label>
+                {{ form.reflexion }}
+                {% if form.reflexion.errors %}
+                <label class="label">
+                    <span class="label-text-alt text-error">
+                        {% for error in form.reflexion.errors %}
+                            {{ error }}<br>
+                        {% endfor %}
+                    </span>
+                </label>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2m-2-2l-2-2m8 2l-2-2m0 0l-2-2m2 2l2-2m-2 2l-2 2m2-2l2 2" />
+                </svg>
+                <div>
+                    {% for error in form.non_field_errors %}
+                        <span>{{ error }}</span><br>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-secondary w-full text-white font-semibold">
+                Guardar Entrada
+            </button>
+        </form>
+    </div>
+
+    <!-- Lista de Bitácoras -->
+    <div class="space-y-4">
+        <h3 class="font-bold text-lg text-primary border-b pb-3">Mi Bitácora de Horas</h3>
+        {% if registros %}
+            {% for registro in registros %}
+            <div class="collapse collapse-arrow bg-base-100 shadow-md hover:shadow-lg transition-shadow">
+                <input type="radio" name="my-accordion-2" />
+                <div class="collapse-title text-md font-medium">
+                    <span class="text-primary font-bold">{{ registro.fecha }}</span>
+                    <span class="badge badge-secondary ml-2">{{ registro.horas_practica }} horas</span>
+                </div>
+                <div class="collapse-content text-sm opacity-80 bg-base-200 mt-2">
+                    <p class="whitespace-pre-wrap">{{ registro.reflexion }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                    <h3 class="font-bold">Sin registros aún</h3>
+                    <p class="text-xs">Comienza a registrar tus horas de práctica y reflexiones</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

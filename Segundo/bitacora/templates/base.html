@@ -1,0 +1,14 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="es" data-theme="emerald">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Bitácora ODS</title>
+    {% tailwind_css %}
+</head>
+<body class="bg-base-200 min-h-screen">
+    {% include 'includes/navbar.html' %} <div class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

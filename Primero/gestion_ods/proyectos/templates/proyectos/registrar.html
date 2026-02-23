@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto card bg-base-100 shadow-xl border border-base-300 max-h-[55vh] overflow-y-auto mt-2">
+    <div class="card-body">
+        <h2 class="card-title text-2xl font-bold text-primary mb-6">Registrar Proyecto ODS</h2>
+        <form method="post" class="space-y-6">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-control w-full">
+                <label class="label">
+                    <span class="label-text font-bold text-lg text-secondary">{{ field.label }}</span>
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="alert alert-error mt-2 py-2">
+                        <span>{{ field.errors.as_text }}</span>
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div class="card-actions justify-end mt-8">
+                <a href="{% url 'mis_proyectos' %}" class="btn btn-ghost">Cancelar</a>
+                <button type="submit" class="btn btn-primary px-10">Guardar Proyecto</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

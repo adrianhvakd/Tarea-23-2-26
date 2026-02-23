@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero min-h-[50vh] max-h-[20vh] bg-base-300 from-base-200 to-base-300 overflow-hidden shadow-inner w-full">
+  <div class="hero-content text-center">
+    <div class="max-w-md">
+      <h1 class="text-5xl font-extrabold text-secondary from-primary to-secondary">
+          Impacto ODS Potosí
+      </h1>
+      <p class="py-6 text-lg">Plataforma para el registro y seguimiento de proyectos estudiantiles que transforman nuestra región.</p>
+      
+      {% if user.is_authenticated %}
+        <div class="flex gap-2 justify-center">
+            <a href="{% url 'registrar' %}" class="btn btn-primary">Nuevo Proyecto</a>
+            <a href="{% url 'mis_proyectos' %}" class="btn btn-outline">Ver mis registros</a>
+        </div>
+      {% else %}
+        <a href="{% url 'login' %}" class="btn btn-primary px-8">Comenzar</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
